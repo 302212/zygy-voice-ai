@@ -357,6 +357,9 @@ app.post('/record', async (req, res) => {
 let lastTest = 0;
 app.get('/selftest', async (req, res) => {
   res.set('Access-Control-Allow-Origin', '*').type('text/plain; charset=utf-8');
+  const expected = String(process.env.SELFTEST_TOKEN || TOKEN || '');
+  const supplied = String(req.get('authorization') || '').replace(/^Bearer\\s+/i, '');
+  if (!expected || supplied !== expected) return res.status(401).send('Unauthorized');
   if (Date.now() - lastTest < 20000) return res.send('ERR נבדק הרגע, חכו 20 שניות ונסו שוב');
   lastTest = Date.now();
   const out = [];
