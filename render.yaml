@@ -13,7 +13,7 @@ services:
       - key: EXT_PATH
         value: "1"
       - key: TEXT_MODEL
-        value: "gemini-3.6-flash"
+        value: "gemini-3.8-flash"
       - key: TTS_MODEL
         value: "gemini-3.8-flash-tts"
       - key: EXTENSIONS
